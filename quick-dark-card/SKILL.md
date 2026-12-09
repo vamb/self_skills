@@ -1,6 +1,6 @@
 ---
-name: dark-card-background
-description: 为深色科技风卡片、统计面板应用“深色卡片背景色”方案：深蓝底色、底部蓝色渐变、轻网格光效，以及共用背景的透明内部模块。适用于用户要求复用此配色或统一同类卡片背景时。
+name: quick-dark-card
+description: 为深色科技风卡片、统计面板应用“深色卡片背景色”方案：深蓝底色、底部蓝色渐变，以及共用背景的透明内部模块。适用于用户要求复用此配色或统一同类卡片背景时。
 ---
 
 # 深色卡片背景色
@@ -14,10 +14,9 @@ description: 为深色科技风卡片、统计面板应用“深色卡片背景�
 - 底部柔光：`#00CFFF26`，椭圆径向渐变，中心在 `50% 110%`，约 65% 处透明。
 - 边框及模块分隔线：`#168EC3`，1px。
 - 文字参考：`#D5F4FF`；保留业务状态已有的语义色。
-- 可选网格：`#25CAFF25`，28px × 12px，限制在底部约一半区域；暗色面板网格层 opacity 为 0.6。
 - 可选内侧底部光晕：`inset 0 -2px 10px #00CFFF30`。
 
-小型统计条的网格、光晕应轻微，避免影响数字阅读；不用添加设计稿中的插画或大标题。
+小型统计条的光晕应轻微，避免影响数字阅读；不用添加设计稿中的插画或大标题。
 
 ## 组合规则
 
@@ -31,7 +30,7 @@ description: 为深色科技风卡片、统计面板应用“深色卡片背景�
 
 ## 可复用 CSS
 
-以下样式可移入 styled-components。网格伪元素如与现有装饰冲突，应改为独立装饰层；装饰层不得拦截点击。
+以下样式可移入 styled-components。不添加网格或其他底纹。
 
 ```css
 .dark-card {
@@ -45,21 +44,6 @@ description: 为深色科技风卡片、统计面板应用“深色卡片背景�
     linear-gradient(180deg, #05203f 0%, #05203f 45%, #0a3f78 100%);
   box-shadow: inset 0 -2px 10px #00cfff30;
 }
-.dark-card::before {
-  content: '';
-  position: absolute;
-  left: -10%; right: -10%; bottom: 0; height: 50%;
-  background-image:
-    linear-gradient(#25caff25 1px, transparent 1px),
-    linear-gradient(90deg, #25caff25 1px, transparent 1px);
-  background-size: 28px 12px;
-  transform: perspective(100px) rotateX(35deg);
-  transform-origin: center bottom;
-  mask-image: linear-gradient(to bottom, transparent, #000);
-  opacity: .6;
-  pointer-events: none;
-  z-index: 0;
-}
 .dark-card > * { position: relative; z-index: 1; }
 .dark-card__section { background: transparent; }
 ```
@@ -70,5 +54,5 @@ description: 为深色科技风卡片、统计面板应用“深色卡片背景�
 
 - 展开前后背景连续，无模块交界色块或渐变重启。
 - 外框和中间分隔线仍可见，接缝无圆角缺口或双边框。
-- 网格处于文字下层，装饰不影响点击或遮挡内容。
 - 统计数字、状态色和原有动效保持可用；窄屏无不必要滚动条。
+

@@ -1,0 +1,4 @@
+interface:
+  display_name: "深色卡片背景"
+  short_description: "深蓝渐变与底部柔光，无底纹的卡片背景"
+  default_prompt: "使用 $quick-dark-card 为当前卡片应用无底纹深色背景，保留边框和现有交互。"

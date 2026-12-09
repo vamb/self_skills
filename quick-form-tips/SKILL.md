@@ -1,5 +1,5 @@
 ---
-name: antd-form-item-info-tips
+name: quick-form-tips
 description: Build Ant Design Form.Item-level info tips beside form controls without breaking field binding, validation, label layout, or submit behavior.
 ---
 
